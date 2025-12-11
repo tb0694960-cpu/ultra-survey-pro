@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Rewards – Limited USA Access</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #060b1a, #101b3f);
+        color: #fff;
+        text-align: center;
+        padding: 0;
+    }
+
+    .header {
+        background: #0f1733;
+        padding: 15px;
+        font-size: 20px;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 2px solid #00f6ff;
+    }
+
+    .flag {
+        width: 28px;
+    }
+
+    .container {
+        max-width: 520px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.08);
+        padding: 25px;
+        border-radius: 22px;
+        box-shadow: 0 0 25px rgba(0,255,255,0.25);
+        backdrop-filter: blur(6px);
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(15px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 10px;
+        font-weight: bold;
+        color: #00ffea;
+    }
+
+    #visitors {
+        background: #0d1533;
+        padding: 8px 20px;
+        display: inline-block;
+        border-radius: 30px;
+        border: 2px solid #00eaff;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    #timer {
+        font-size: 34px;
+        background: #0b132b;
+        padding: 10px 25px;
+        border-radius: 15px;
+        display: inline-block;
+        margin: 15px 0;
+        border: 2px solid #00ffd2;
+        box-shadow: 0px 0px 12px #00ffe0;
+    }
+
+    .btn {
+        display: inline-block;
+        background: #00ffcc;
+        padding: 15px 20px;
+        border-radius: 14px;
+        color: #000;
+        font-size: 22px;
+        font-weight: bold;
+        text-decoration: none;
+        margin-top: 15px;
+        box-shadow: 0 0 15px #00ffcc;
+        animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+        0% {box-shadow: 0 0 8px #00ffd2;}
+        50% {box-shadow: 0 0 18px #00ffd2;}
+        100% {box-shadow: 0 0 8px #00ffd2;}
+    }
+
+    .trust {
+        margin-top: 20px;
+        opacity: 0.8;
+        font-size: 14px;
+    }
+
+    .badges img {
+        width: 55px;
+        margin: 5px;
+        opacity: 0.9;
+    }
+
+    .loader {
+        margin: 15px auto;
+        border: 5px solid #1a244c;
+        border-top: 5px solid #00ffe5;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% {transform: rotate(0deg);}
+        100% {transform: rotate(360deg);}
+    }
+</style>
+
+</head>
+<body>
+
+<!-- USA HEADER -->
+<div class="header">
+    <img class="flag" src="https://flagcdn.com/us.svg">
+    United States Exclusive Reward Access
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- Live Visitors Counter -->
+        <div id="visitors">🔵 Live Visitors: 142</div>
+
+        <h1>Earn Rewards by Taking a Quick Survey!</h1>
+        <p>Answer simple questions and unlock your exclusive reward instantly.</p>
+
+        <!-- Loader -->
+        <div class="loader"></div>
+
+        <!-- Countdown Timer -->
+        <h2>⏳ Offer Expires In</h2>
+        <div id="timer">02:00</div>
+
+        <!-- CTA Button -->
+        <a class="btn" href="https://singingfiles.com/show.php?l=0&u=2467720&id=73210">
+            Start Survey & Earn Rewards
+        </a>
+
+        <div class="trust">✔ Secure • ✔ Verified • ✔ Limited Time Offer</div>
+
+        <!-- Trust Badges -->
+        <div class="badges">
+            <img src="https://i.imgur.com/OX3E2bY.png">
+            <img src="https://i.imgur.com/6Z8Z6Aq.png">
+            <img src="https://i.imgur.com/YpZ2Qhp.png">
+        </div>
+
+    </div>
+</div>
+
+<script>
+// Countdown Timer
+let time = 120;
+let timer = document.getElementById("timer");
+
+setInterval(() => {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+    timer.innerHTML = `${minutes}:${seconds}`;
+    if (time > 0) time--;
+}, 1000);
+
+// Live Visitors (Random Increase)
+setInterval(() => {
+    let v = Math.floor(120 + Math.random() * 40);
+    document.getElementById("visitors").innerHTML = "🔵 Live Visitors: " + v;
+}, 2500);
+</script>
+
+</body>
+</html>
